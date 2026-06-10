@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foundation Blog | Built with Modern Web APIs</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="An interactive, high-fidelity blog explaining modern web engineering: Semantic HTML, cascade layers, View Transitions, and scroll-driven CSS timelines.">
+  <meta name="author" content="Foundation Team">
+  <meta name="keywords" content="CSS, Scroll-Driven Animations, View Transitions, Web Design, Semantic HTML, Web Developer Guidelines">
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Foundation Blog | Built with Modern Web APIs">
+  <meta property="og:description" content="An interactive, high-fidelity blog explaining modern web engineering: Semantic HTML, CSS custom properties, View Transitions, and scroll-driven CSS timelines.">
+  <meta property="og:image" content="assets/blog_hero.png">
+  <meta property="og:type" content="website">
+
+  <!-- Links -->
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" type="image/png" href="assets/blog_hero.png">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="site-header">
+    <div class="nav-container">
+      <a href="./" class="logo" id="brand-logo" aria-label="Foundation Blog Home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        Foundation
+      </a>
+      
+      <div class="nav-actions">
+        <!-- Theme Toggle Button -->
+        <button class="btn-icon theme-toggle" id="theme-toggle-btn" aria-label="Toggle theme mode">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Playground Switcher Button -->
+        <button class="btn-icon" id="open-playground-btn" aria-label="Open Design Playground panel">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Homepage Layout Views -->
+  <div id="home-view">
+    <!-- Hero Header Section -->
+    <section class="hero-banner" id="hero-header">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h1 class="hero-title">Build Blogs the <span>Modern Way</span>.</h1>
+          <p class="hero-desc">An interactive showcase explaining how we designed, styled, and animated this blog using browser-native APIs and cutting-edge CSS patterns.</p>
+        </div>
+        <div class="hero-image-wrapper">
+          <img class="hero-image" src="assets/blog_hero.png" alt="Futuristic abstract graphic representing blog architecture, lines of code, and digital styling nodes" loading="eager">
+        </div>
+      </div>
+    </section>
+
+    <!-- Articles Feed Section -->
+    <section class="section-container" id="feed-section">
+      <div class="section-title">
+        <h2>Engineering Log</h2>
+      </div>
+      <div class="articles-grid" id="articles-grid">
+        <!-- Rendered Dynamically via app.js -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Dynamic Article Reader Layout View -->
+  <main class="reader-view" id="reader-view" aria-live="polite">
+    <!-- Rendered Dynamically via app.js -->
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer" id="site-footer">
+    <div class="footer-container">
+      <p>© 2026 Foundation. Built with <span role="img" aria-label="heart">❤️</span> using zero-dependency vanilla technologies.</p>
+    </div>
+  </footer>
+
+  <!-- Drawer Backdrop Overlay -->
+  <div class="panel-overlay" id="panel-overlay" aria-hidden="true"></div>
+
+  <!-- Interactive Design Playground Panel -->
+  <aside class="playground-panel" id="playground-panel" aria-label="Design Playground Options" role="dialog" aria-modal="true">
+    <div class="playground-header">
+      <h3 class="playground-title">Design System</h3>
+      <button class="btn-close" id="close-playground-btn" aria-label="Close Design Playground panel">×</button>
+    </div>
+
+    <!-- Accent Color Customizer -->
+    <div class="playground-group">
+      <div class="playground-label">
+        <span>Accent Color (Hue)</span>
+        <span id="val-hue">250</span>
+      </div>
+      <input class="playground-input-range" id="playground-hue" type="range" min="0" max="360" value="250" aria-label="Accent Color Hue Slider">
+    </div>
+
+    <!-- Corners Roundness Customizer -->
+    <div class="playground-group">
+      <div class="playground-label">
+        <span>Corner Radius</span>
+        <span id="val-radius">16px</span>
+      </div>
+      <input class="playground-input-range" id="playground-radius" type="range" min="4" max="32" value="16" aria-label="Corner Radius Slider">
+    </div>
+
+    <!-- Glassmorphic Backdrop Blur Customizer -->
+    <div class="playground-group">
+      <div class="playground-label">
+        <span>Glassmorphic Blur</span>
+        <span id="val-blur">12px</span>
+      </div>
+      <input class="playground-input-range" id="playground-blur" type="range" min="0" max="24" value="12" aria-label="Glassmorphic Blur Slider">
+    </div>
+
+    <!-- Paragraph Spacing Scale -->
+    <div class="playground-group">
+      <div class="playground-label">
+        <span>Line Height</span>
+        <span id="val-spacing">1.6</span>
+      </div>
+      <input class="playground-input-range" id="playground-spacing" type="range" min="1.4" max="2.0" step="0.05" value="1.6" aria-label="Line Height Spacing Slider">
+    </div>
+
+    <!-- Typographic Family Selector -->
+    <div class="playground-group">
+      <label class="playground-label" for="playground-font">Typography Family</label>
+      <select class="playground-select" id="playground-font">
+        <option value="sans">Modern Sans (Outfit)</option>
+        <option value="serif">Classic Serif (Playfair)</option>
+        <option value="mono">Developer Mono (JetBrains)</option>
+      </select>
+    </div>
+
+    <!-- Reset Configuration Button -->
+    <button class="btn-reset" id="playground-reset" aria-label="Reset Design System options to default values">Reset Theme</button>
+  </aside>
+
+  <!-- Script entry -->
+  <script src="app.js"></script>
+</body>
+</html>
